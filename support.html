@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hilfe · Healthbridge</title>
+<meta name="description" content="Healthbridge sendet deine Werte aus Apple Health automatisch an deinen Server, Home Assistant, Google Sheets oder in eine CSV-Datei. Ohne Konto, ohne Cloud.">
+<meta name="theme-color" content="#f4f5f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0b10" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+<a class="brand" href="index.html"><img src="icon.png" alt="">Healthbridge</a>
+<nav>
+<a href="index.html">Start</a>
+<a href="support.html" aria-current="page">Hilfe</a>
+<a href="datenschutz.html">Datenschutz</a>
+</nav>
+</header>
+<main>
+<h1>Hilfe</h1>
+<p class="lead">Was oft gefragt wird. Fehlt etwas, schreib mir einfach.</p>
+<div class="card"><h2>Was erwartet mein Server?</h2><p>Healthbridge sendet per POST, wahlweise im Format von «Health Auto Export», als einfaches JSON (<code>{"days":[{"date":"…","values":{…}}]}</code>) oder nach deiner eigenen Vorlage. Mit «Test senden» siehst du im Verlauf genau, was rausging.</p></div>
+<div class="card"><h2>Es wird nichts gesendet</h2><p>Prüfe in Einstellungen › Health › Datenzugriff › Healthbridge, ob die gewünschten Werte erlaubt sind. Bei Adressen im Heimnetz braucht Healthbridge die Erlaubnis «Lokales Netzwerk» (Einstellungen › Healthbridge).</p></div>
+<div class="card"><h2>Wie oft wird gesendet?</h2><p>iOS entscheidet, wann Apps im Hintergrund laufen – meist innert einer Stunde nach neuen Werten. Zuverlässiger: Kurzbefehle › Automation › z. B. täglich 21:00 › Aktion «Werte senden». Öffnest du die App, sendet sie sofort.</p></div>
+<div class="card"><h2>Google Sheets einrichten</h2><p>Ziel «Google Sheets» wählen und «Apps Script kopieren». In der Tabelle Erweiterungen › Apps Script › einfügen › Bereitstellen › Web-App (Zugriff: Jeder) und die Adresse in Healthbridge eintragen.</p></div>
+<div class="card"><h2>Home Assistant</h2><p>Automation mit Auslöser «Webhook» und ID «healthbridge» anlegen. Die Werte stehen dann in <code>trigger.json.days</code>.</p></div>
+<div class="card"><h2>Verpasste Tage</h2><p>Ziel öffnen › Nachholen › Startdatum wählen. Healthbridge sendet alle Tage ab dann noch einmal (höchstens 400 Tage).</p></div>
+<div class="card contact"><h2>Kontakt</h2><p>Fragen, Fehler oder Wünsche? Schreib an <a href="mailto:__MAIL__">__MAIL__</a>.</p></div>
+</main>
+<footer>Healthbridge · Apple Health an deinen Server · <a href="mailto:__MAIL__">__MAIL__</a></footer>
+</div>
+</body>
+</html>
