@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Help · Healthbridge</title>
-<meta name="description" content="Healthbridge sends your Apple Health data to your own server, Home Assistant, Google Sheets, Obsidian or a CSV file. No account, no cloud.">
+<title>Help · Syncout</title>
+<meta name="description" content="Help for Syncout: send Health, calendar, reminders and contacts to Obsidian, your server or files.">
 <meta name="theme-color" content="#0d0b22">
 <link rel="icon" href="../icon.png">
 <link rel="apple-touch-icon" href="../icon.png">
@@ -13,7 +13,7 @@
 <body>
 <div class="wrap">
 <header>
-<a class="brand" href="index.html"><img src="../icon.png" alt="">Healthbridge</a>
+<a class="brand" href="index.html"><img src="../icon.png" alt="">Syncout</a>
 <nav>
 <a href="index.html">Home</a>
 <a href="support.html" aria-current="page">Help</a>
@@ -24,22 +24,25 @@
 <main>
 <h1>Help</h1>
 <p class="lead">The questions people ask most. Missing something? Just write to me.</p>
-<div class="card"><h2>What does my server receive?</h2><p>Healthbridge sends a POST request (large catch-ups in monthly chunks), either in the «Health Auto Export» format, as simple JSON (<code>{"days":[{"date":"…","values":{…}}]}</code>) or using your own template. «Test connection» shows right away whether it works, and the history shows exactly what was sent. Errors are explained in plain words (e.g. «401: key rejected»).</p></div>
-<div class="card"><h2>Nothing is being sent</h2><p>Check Settings › Health › Data Access › Healthbridge to see whether the values you want are allowed. For addresses on your home network, Healthbridge needs the «Local Network» permission (Settings › Healthbridge).</p></div>
-<div class="card"><h2>How often does it send?</h2><p>Under Settings › «Send» you pick the pace: instantly (new values within seconds), hourly, every 2, 4 or 8 hours, or daily. Opening the app or tapping «Send now» always sends right away. With «Fixed send time», Healthbridge sends from the time you pick and reminds you if iOS doesn't allow it. Missing days are caught up automatically.</p></div>
-<div class="card"><h2>QR code for your server</h2><p>If your server shows this link as a QR code, the destination is set up with one scan:<br><code>healthbridge://add?url=https://…&amp;key=…&amp;format=hae&amp;metrics=step_count,weight_body_mass</code><br><code>format</code>: <code>hae</code> or <code>simple</code>; <code>key</code>, <code>name</code>, <code>header</code> and <code>metrics</code> are optional. Healthbridge always shows everything before saving.</p></div>
+<div class="card"><h2>What does my server receive?</h2><p>Syncout sends a POST request (large catch-ups in monthly chunks), either in the «Health Auto Export» format, as simple JSON (<code>{"days":[{"date":"…","values":{…}}]}</code>) or using your own template. «Test connection» shows right away whether it works, and the history shows exactly what was sent. Errors are explained in plain words (e.g. «401: key rejected»).</p></div>
+<div class="card"><h2>Nothing is being sent</h2><p>Check Settings › Health › Data Access › Syncout to see whether the values you want are allowed. For addresses on your home network, Syncout needs the «Local Network» permission (Settings › Syncout).</p></div>
+<div class="card"><h2>How often does it send?</h2><p>Under Settings › «Send» you pick the pace: instantly (new values within seconds), hourly, every 2, 4 or 8 hours, or daily. Opening the app or tapping «Send now» always sends right away. With «Fixed send time», Syncout sends from the time you pick and reminds you if iOS doesn't allow it. Missing days are caught up automatically.</p></div>
+<div class="card"><h2>QR code for your server</h2><p>If your server shows this link as a QR code, the destination is set up with one scan:<br><code>syncout://add?url=https://…&amp;key=…&amp;format=hae&amp;metrics=step_count,weight_body_mass</code><br><code>format</code>: <code>hae</code> or <code>simple</code>; <code>key</code>, <code>name</code>, <code>header</code> and <code>metrics</code> are optional. Syncout always shows everything before saving.</p></div>
 <div class="card"><h2>Workouts</h2><p>Turn on «Workouts» for a destination. Each workout is sent with type, start, end, duration, calories, distance and average heart rate: in the «Health Auto Export» format under <code>data.workouts</code>, in simple JSON under <code>workouts</code>. In Obsidian it appears as the property <code>training: Running 45 min</code>.</p></div>
-<div class="card"><h2>Routes (GPX)</h2><p>Under «Workouts», also turn on «Routes (GPX)». In JSON the route is attached to the workout as <code>route</code> (latitude, longitude, altitude, time; one point every 5 seconds). For file and Obsidian destinations, Healthbridge saves one <code>.gpx</code> file per workout in a <code>Routes</code> subfolder, readable in Strava, Komoot, Garmin Connect and any map app.</p></div>
-<div class="card"><h2>Back to Health</h2><p>For server destinations, Healthbridge can also fetch values and add them to Apple Health, e.g. meals from your nutrition tool or the weight from your scale. After each send, the app makes a GET request (same address or a separate one) and expects <code>{"days":[{"date":"2026-11-24","values":{"dietary_energy":2140}}]}</code> or the «Health Auto Export» format. Only the values you picked from the last 14 days are written; each day per value exactly once, and changes replace the old entry.</p></div>
+<div class="card"><h2>Routes (GPX)</h2><p>Under «Workouts», also turn on «Routes (GPX)». In JSON the route is attached to the workout as <code>route</code> (latitude, longitude, altitude, time; one point every 5 seconds). For file and Obsidian destinations, Syncout saves one <code>.gpx</code> file per workout in a <code>Routes</code> subfolder, readable in Strava, Komoot, Garmin Connect and any map app.</p></div>
+<div class="card"><h2>Back to Health</h2><p>For server destinations, Syncout can also fetch values and add them to Apple Health, e.g. meals from your nutrition tool or the weight from your scale. After each send, the app makes a GET request (same address or a separate one) and expects <code>{"days":[{"date":"2026-11-24","values":{"dietary_energy":2140}}]}</code> or the «Health Auto Export» format. Only the values you picked from the last 14 days are written; each day per value exactly once, and changes replace the old entry.</p></div>
 <div class="card"><h2>PDF report</h2><p>Settings › Report: 7 days to 1 year, with average, low, high and trend for each metric, plus your workouts as a table. For sharing with your doctor or coach, or for your own records.</p></div>
 <div class="card"><h2>Health backup</h2><p>Settings › Health backup: all daily values since your first entry as one CSV or JSON file. Save it to Files, iCloud Drive or send it via AirDrop.</p></div>
-<div class="card"><h2>Setting up Google Sheets</h2><p>Choose the «Google Sheets» destination and tap «Copy Apps Script». In your sheet go to Extensions › Apps Script › paste › Deploy › Web app (access: Anyone) and enter the address in Healthbridge.</p></div>
-<div class="card"><h2>Obsidian</h2><p>Choose the «Obsidian» destination and the folder of your daily notes. Healthbridge adds the properties at the top of each note (e.g. <code>2026-11-24.md</code>); your text stays as it is.</p></div>
-<div class="card"><h2>Home Assistant</h2><p>Create an automation with the trigger «Webhook» and the ID «healthbridge». The values are then in <code>trigger.json.days</code>.</p></div>
-<div class="card"><h2>Missed days</h2><p>Open the destination › Catch up › pick a start date. Healthbridge sends every day from then on again (up to 400 days).</p></div>
+<div class="card"><h2>Setting up Google Sheets</h2><p>Choose the «Google Sheets» destination and tap «Copy Apps Script». In your sheet go to Extensions › Apps Script › paste › Deploy › Web app (access: Anyone) and enter the address in Syncout.</p></div>
+<div class="card"><h2>Obsidian</h2><p>Choose the «Obsidian» destination and your vault. Syncout reads its settings (Daily notes or the «Periodic Notes» plugin) and finds the folder and date format on its own. Your daily note then gets your Health data as properties and, if switched on, the sections «Events» and «Done». Each reminder list becomes a note, and so does each contact. Syncout only changes the parts between <code>&lt;!-- sync:… --&gt;</code> markers. Your text stays, and notes are never deleted. A deleted contact gets the property <code>deleted: true</code>.</p></div>
+<div class="card"><h2>Calendar, reminders, contacts</h2><p>Switch them on under «Sources» in a destination and tap them: choose calendars, lists or groups, how far back the first import goes and how much detail is sent (for calendars, e.g. «Busy only»). «Preview» shows with real data what will go out. Syncout only reads and never changes an event, reminder or contact.</p></div>
+<div class="card"><h2>What my server receives</h2><p>Everything in one request: <code>events</code>, <code>reminders</code> and <code>contacts</code> next to the Health data (in the «Health Auto Export» format under <code>data</code>), plus <code>sources</code>, <code>window</code> and, per source, <code>changes</code> with <code>added</code>, <code>updated</code> and <code>removed</code>. That way your server also learns what was deleted. Large amounts arrive in parts with <code>part</code>. If you only want changes, switch on «Send changes only».</p></div>
+<div class="card"><h2>Files</h2><p>For file destinations Syncout writes one file per source that any matching app can open: events as <code>.ics</code>, contacts as <code>.vcf</code>, reminders as <code>.csv</code>, each with a <code>.json</code> alongside.</p></div>
+<div class="card"><h2>Home Assistant</h2><p>Create an automation with the trigger «Webhook» and the ID «syncout». The values are then in <code>trigger.json.days</code>.</p></div>
+<div class="card"><h2>Missed days</h2><p>Open the destination › Catch up › pick a start date. Syncout sends every day from then on again (up to 400 days).</p></div>
 <div class="card contact"><h2>Contact</h2><p>Questions, bugs or ideas? Write to <a href="mailto:chasinkev@proton.me">chasinkev@proton.me</a>.</p></div>
 </main>
-<footer>Healthbridge · Apple Health to your server · <a href="mailto:chasinkev@proton.me">chasinkev@proton.me</a></footer>
+<footer>Syncout · Your Apple data, anywhere · <a href="mailto:chasinkev@proton.me">chasinkev@proton.me</a></footer>
 </div>
 </body>
 </html>

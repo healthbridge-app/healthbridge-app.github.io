@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Healthbridge</title>
-<meta name="description" content="Healthbridge sends your Apple Health data to your own server, Home Assistant, Google Sheets, Obsidian or a CSV file. No account, no cloud.">
+<title>Syncout</title>
+<meta name="description" content="Syncout sends your events, reminders, contacts and Apple Health data to Obsidian, your server or a file every day, on its own. No account, no cloud.">
 <meta name="theme-color" content="#0d0b22">
 <link rel="alternate" hreflang="de" href="https://healthbridge-app.github.io/">
 <link rel="icon" href="../icon.png">
@@ -14,7 +14,7 @@
 <body>
 <div class="wrap">
 <header>
-<a class="brand" href="index.html"><img src="../icon.png" alt="">Healthbridge</a>
+<a class="brand" href="index.html"><img src="../icon.png" alt="">Syncout</a>
 <nav>
 <a href="index.html" aria-current="page">Home</a>
 <a href="support.html">Help</a>
@@ -24,29 +24,31 @@
 </header>
 <main>
 <section class="hero">
-<img class="app" src="../icon.png" alt="Healthbridge icon">
-<h1>Your numbers.<br><span class="grad">Your server.</span></h1>
-<p class="lead">Healthbridge takes your numbers from Apple Health and sends them every day to wherever you want them: your own server, Home Assistant, a spreadsheet or your notes. You don't need an account for any of it.</p>
+<img class="app" src="../icon.png" alt="Syncout icon">
+<h1>Your Apple data.<br><span class="grad">Wherever you want it.</span></h1>
+<p class="lead">Your events, reminders, contacts and Apple Health data sit in four apps that hardly let anything back out. Syncout gets them out and delivers them every day to where you need them: your Obsidian vault, your own server, a spreadsheet or a file. You don't need an account for any of it.</p>
 <span class="pill"><span class="dot"></span>Coming soon to the App Store</span>
 </section>
 
 <div class="shots" aria-label="Screens from the app">
-<img src="bilder/1-bridge.webp" alt="Overview with weight, steps and energy" loading="lazy" width="640" height="1391">
-<img src="bilder/2-destinations.webp" alt="Pick a destination: server, Home Assistant, Sheets, Obsidian, CSV" loading="lazy" width="640" height="1391">
-<img src="bilder/3-automatic.webp" alt="A delivery with the daily values that were sent" loading="lazy" width="640" height="1391">
-<img src="bilder/4-private.webp" alt="Settings: no account, no cloud" loading="lazy" width="640" height="1391">
+<img src="bilder/1-sources.webp" alt="A destination with Health, Calendar, Reminders and Contacts as sources" loading="lazy" width="640" height="1391">
+<img src="bilder/2-obsidian.webp" alt="Daily note in Obsidian with events, completed tasks and Health data" loading="lazy" width="640" height="1391">
+<img src="bilder/3-complete.webp" alt="First import and sync with changes and deletions" loading="lazy" width="640" height="1391">
+<img src="bilder/4-destinations.webp" alt="Destinations: Obsidian, server, Home Assistant, Sheets, files" loading="lazy" width="640" height="1391">
+<img src="bilder/5-private.webp" alt="Preview of exactly what will be sent – no account" loading="lazy" width="640" height="1391">
 </div>
 
 <div class="grid">
-<div class="card"><h2><span class="badge b-blau"><svg viewBox="-50 -50 100 100"><g fill="none" stroke="#fff" stroke-width="8"><rect x="-38" y="-38" width="76" height="30" rx="8"/><rect x="-38" y="0" width="76" height="30" rx="8"/></g></svg></span>Wherever you like</h2><p>Your own server, Home Assistant, n8n, Make, Zapier, Google Sheets, Obsidian or a CSV file. Already using «Health Auto Export»? You can switch without changing your server.</p></div>
-<div class="card"><h2><span class="badge b-violett"><svg viewBox="-50 -50 100 100"><path d="M14,-36 A38,38 0 1 0 36,20 A30,30 0 1 1 14,-36Z" fill="#fff"/></svg></span>Set it up once</h2><p>After that it just runs. When Apple Health has new numbers, they go out. If iOS skipped a day, Healthbridge catches up on its own.</p></div>
-<div class="card"><h2><span class="badge b-rot"><svg viewBox="-50 -50 100 100"><path d="M0,34 C-54,-2 -46,-44 -20,-44 C-7,-44 0,-33 0,-26 C0,-33 7,-44 20,-44 C46,-44 54,-2 0,34Z" fill="#fff"/></svg></span>You choose</h2><p>Weight, steps, energy, nutrition, resting heart rate, HRV, sleep, workouts with routes and more. For each destination you decide what it gets.</p></div>
-<div class="card"><h2><span class="badge b-gruen"><svg viewBox="-50 -50 100 100"><path d="M-22,-4 V-20 A22,22 0 0 1 22,-20 V-4" fill="none" stroke="#fff" stroke-width="9"/><rect x="-32" y="-6" width="64" height="46" rx="10" fill="#fff"/></svg></span>Stays with you</h2><p>No account, no cloud, no ads, no tracking. Your numbers only go to addresses you enter yourself.</p></div>
+<div class="card"><h2><span class="badge b-rot"><svg viewBox="-50 -50 100 100"><path d="M0,34 C-54,-2 -46,-44 -20,-44 C-7,-44 0,-33 0,-26 C0,-33 7,-44 20,-44 C46,-44 54,-2 0,34Z" fill="#fff"/></svg></span>Four sources, one destination</h2><p>Apple Health, Calendar, Reminders and Contacts. Each destination gets exactly what you switch on, and “Preview” shows what goes out before it does.</p></div>
+<div class="card"><h2><span class="badge b-violett"><svg viewBox="-50 -50 100 100"><path d="M-6,-40 L28,-16 L20,28 L-12,40 L-30,6 Z" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/></svg></span>Your day in Obsidian</h2><p>Syncout finds your daily notes on its own and adds events, completed tasks and Health data. Your own writing stays exactly as it is.</p></div>
+<div class="card"><h2><span class="badge b-orange"><svg viewBox="-50 -50 100 100"><path d="M-26,-30 A40,40 0 1 0 30,-24" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/><path d="M14,-40 L32,-24 L12,-10" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Complete, deletions included</h2><p>Fetch the past once, then only what changed. Moved and deleted items too, so nothing slowly drifts out of date.</p></div>
+<div class="card"><h2><span class="badge b-blau"><svg viewBox="-50 -50 100 100"><g fill="none" stroke="#fff" stroke-width="8"><rect x="-38" y="-38" width="76" height="30" rx="8"/><rect x="-38" y="0" width="76" height="30" rx="8"/></g></svg></span>Wherever you want it</h2><p>Obsidian, your server, Home Assistant, n8n, Make, Zapier, Google Sheets or files: events as .ics, contacts as .vcf, the rest as CSV or JSON.</p></div>
+<div class="card wide"><h2><span class="badge b-gruen"><svg viewBox="-50 -50 100 100"><path d="M-22,-4 V-20 A22,22 0 0 1 22,-20 V-4" fill="none" stroke="#fff" stroke-width="9"/><rect x="-32" y="-6" width="64" height="46" rx="10" fill="#fff"/></svg></span>Stays with you</h2><p>No account, no cloud, no ads, no tracking. Syncout only reads and only sends to addresses you enter yourself.</p></div>
 </div>
 
 <div class="card contact"><h2>Questions or ideas?</h2><p>Write to <a href="mailto:chasinkev@proton.me">chasinkev@proton.me</a>. I read every message myself.</p></div>
 </main>
-<footer>Healthbridge · <a href="support.html">Help</a> · <a href="privacy.html">Privacy</a> · <a href="mailto:chasinkev@proton.me">chasinkev@proton.me</a></footer>
+<footer>Syncout · <a href="support.html">Help</a> · <a href="privacy.html">Privacy</a> · <a href="mailto:chasinkev@proton.me">chasinkev@proton.me</a></footer>
 </div>
 </body>
 </html>
