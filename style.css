@@ -64,3 +64,10 @@ footer a{display:inline-block;padding:12px 0;color:var(--soft)}
 .sprache a:hover{color:var(--ink)}
 @media (max-width:600px){header .brand{order:1}header .sprache{order:2;margin-left:auto}header nav{order:3;margin-left:0}}
 @media (max-width:420px){nav a{padding:7px 10px;font-size:14px}}
+pre{margin:10px 0 0;padding:14px 16px;border-radius:16px;background:rgba(0,0,0,.32);border:1px solid var(--edge);overflow-x:auto;font:13px/1.55 ui-monospace,"SF Mono",Menlo,monospace;color:#e6e4ff;-webkit-overflow-scrolling:touch}
+pre code{background:none;padding:0;font-size:inherit;word-break:normal}
+.card table{width:100%;border-collapse:collapse;margin-top:8px;font-size:14.5px;color:var(--soft)}
+.card th,.card td{text-align:left;padding:7px 8px 7px 0;border-top:1px solid var(--edge);vertical-align:top}
+.card th{color:var(--ink);font-weight:600;min-width:7.5em}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.toc a{padding:6px 12px;border-radius:999px;background:var(--glass);border:1px solid var(--edge);color:var(--ink);text-decoration:none;font-size:14px}

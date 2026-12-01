@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>For developers · Syncout</title>
+<meta name="description" content="How your server accepts data from Syncout: self-description, format, rules and signature.">
+<meta name="theme-color" content="#0d0b22">
+<link rel="icon" href="../icon.png">
+<link rel="apple-touch-icon" href="../icon.png">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+<a class="brand" href="index.html"><img src="../icon.png" alt="">Syncout</a>
+<nav>
+<a href="index.html">Home</a>
+<a href="support.html">Help</a>
+<a href="privacy.html">Privacy</a>
+</nav>
+<div class="sprache" role="group" aria-label="Language"><a href="../entwickler.html" lang="de" hreflang="de">DE</a><span aria-current="true">EN</span></div>
+</header>
+<main>
+<h1>For developers</h1>
+<p class="lead">Syncout speaks an open, simple format. Any server can accept it – no account, no SDK, no Syncout server in between.</p>
+<div class="toc" aria-label="For developers"><a href="#start">In three steps</a><a href="#beschreibung">Self-description</a><a href="#sendung">Delivery</a><a href="#regeln">Rules</a><a href="#rueckkanal">Back channel</a><a href="#unterschrift">Signature</a><a href="#qr">QR code</a><a href="#beispiel">Example server</a></div>
+<div class="card" id="start"><h2>In three steps</h2><ul><li><b>Accept:</b> An address that takes JSON via <code>POST</code> and answers with <code>2xx</code>.</li><li><b>Describe</b> (optional): Say what your server wants at <code>/.well-known/syncout</code>. When someone enters just your address in Syncout, the destination fills itself in – they still decide what gets sent.</li><li><b>Invite</b> (optional): Show a QR code with <code>syncout://add?url=…</code>. One scan sets up the destination.</li></ul></div>
+<div class="card" id="beschreibung"><h2>Self-description</h2><p>During setup, Syncout requests <code>GET https://your-server/.well-known/syncout</code> without a key (always at the origin, whatever path was entered). Only <code>schema</code> and <code>endpoint</code> are required; anything unknown is ignored.</p>
+<pre><code>{
+  &quot;schema&quot;: 1,
+  &quot;name&quot;: &quot;My Planner&quot;,
+  &quot;endpoint&quot;: &quot;/api/syncout&quot;,
+  &quot;auth&quot;: { &quot;header&quot;: &quot;Authorization&quot;, &quot;hint&quot;: &quot;Find your key under Settings › Connections&quot; },
+  &quot;format&quot;: &quot;simple&quot;,
+  &quot;signature&quot;: true,
+  &quot;sources&quot;: {
+    &quot;health&quot;:    { &quot;metrics&quot;: [&quot;step_count&quot;, &quot;weight_body_mass&quot;], &quot;workouts&quot;: true },
+    &quot;calendar&quot;:  { &quot;detail&quot;: &quot;busy&quot;, &quot;back_days&quot;: 60, &quot;ahead_days&quot;: 180 },
+    &quot;reminders&quot;: { &quot;completed_days&quot;: 30 },
+    &quot;contacts&quot;:  { &quot;wanted&quot;: false }
+  },
+  &quot;docs&quot;: &quot;/help/syncout&quot;
+}</code></pre>
+<table><tr><th>Field</th><th>Meaning</th></tr><tr><th><code>schema</code></th><td>Always 1. A higher schema shows as “needs a newer version”.</td></tr><tr><th><code>endpoint</code></th><td>Where deliveries go, absolute or relative to the description.</td></tr><tr><th><code>name</code></th><td>Display name (max. 40 characters).</td></tr><tr><th><code>auth.header</code></th><td>Header name for the key, default <code>Authorization</code> (then with “Bearer”).</td></tr><tr><th><code>auth.hint</code></th><td>One sentence on where to find the key.</td></tr><tr><th><code>format</code></th><td><code>simple</code> or <code>hae</code> (Health Auto Export).</td></tr><tr><th><code>signature</code></th><td><code>true</code>: suggest signing.</td></tr><tr><th><code>sources.*</code></th><td>One wish per source (<code>health</code>, <code>calendar</code>, <code>reminders</code>, <code>contacts</code>). <code>wanted: false</code> or missing = not suggested.</td></tr><tr><th><code>detail</code></th><td>Calendar: <code>full</code>, <code>no_notes</code> or <code>busy</code>. Syncout never goes above the level the person already chose.</td></tr><tr><th><code>back_days, ahead_days</code></th><td>Calendar: days back and ahead (rounded up to 30 days, 1 year, 5 years or 30, 90, 365).</td></tr><tr><th><code>completed_days</code></th><td>Reminders: how long completed ones are included.</td></tr><tr><th><code>metrics, workouts</code></th><td>Health: wanted metrics (names as in the Health Auto Export format, e.g. <code>step_count</code>) and workouts.</td></tr><tr><th><code>docs</code></th><td>Link to your help page (https only).</td></tr><tr><th><code>inbox</code></th><td>Offer the back channel – see <a href="#rueckkanal">Back channel</a>.</td></tr></table></div>
+<div class="card" id="sendung"><h2>Delivery</h2><p>One request carries every source that is switched on. Fields per item are listed in <a href="support.html">Help</a>; events are called <code>events</code> in JSON. In the <code>hae</code> format they sit under <code>data</code>, without <code>schema</code>.</p>
+<pre><code>{
+  &quot;schema&quot;: 1,
+  &quot;source&quot;: &quot;syncout&quot;,
+  &quot;sources&quot;: [&quot;calendar&quot;, &quot;health&quot;, &quot;reminders&quot;],
+  &quot;days&quot;: [ { &quot;date&quot;: &quot;2026-11-28&quot;, &quot;values&quot;: { &quot;step_count&quot;: 8123 } } ],
+  &quot;events&quot;: [ { &quot;id&quot;: &quot;…&quot;, &quot;external_id&quot;: &quot;…&quot;, &quot;title&quot;: &quot;…&quot;, &quot;start&quot;: &quot;2026-11-28T09:00:00+01:00&quot;,
+                &quot;end&quot;: &quot;2026-11-28T10:00:00+01:00&quot;, &quot;all_day&quot;: false, &quot;availability&quot;: &quot;busy&quot;,
+                &quot;calendar&quot;: &quot;…&quot;, &quot;calendar_id&quot;: &quot;…&quot;, &quot;account&quot;: &quot;iCloud&quot; } ],
+  &quot;reminders&quot;: [ { &quot;id&quot;: &quot;…&quot;, &quot;external_id&quot;: &quot;…&quot;, &quot;title&quot;: &quot;…&quot;, &quot;list&quot;: &quot;…&quot;, &quot;list_id&quot;: &quot;…&quot;, &quot;due&quot;: &quot;2026-11-29&quot;,
+                   &quot;due_has_time&quot;: false, &quot;priority&quot;: &quot;none&quot;, &quot;completed&quot;: false, &quot;recurring&quot;: false } ],
+  &quot;window&quot;: { &quot;events&quot;: { &quot;start&quot;: &quot;2026-10-29T00:00:00+01:00&quot;, &quot;end&quot;: &quot;2027-02-26T00:00:00+01:00&quot; } },
+  &quot;changes&quot;: { &quot;events&quot;: { &quot;added&quot;: [&quot;…&quot;], &quot;updated&quot;: [], &quot;removed&quot;: [&quot;…&quot;] } }
+}</code></pre></div>
+<div class="card" id="kurzbefehle"><h2>From Shortcuts</h2><p>The “Send to destination” action sends a single value right away, as its own request with the source <code>shortcut</code>. <code>value</code> is a number, text or JSON – whatever the shortcut passes in; <code>name</code> is left out when none is given. For InfluxDB it becomes <code>syncout_shortcut,name=… value=…</code> (text as the field <code>text</code>).</p>
+<pre><code>{
+  &quot;schema&quot;: 1,
+  &quot;source&quot;: &quot;syncout&quot;,
+  &quot;sources&quot;: [&quot;shortcut&quot;],
+  &quot;shortcut&quot;: [ { &quot;id&quot;: &quot;…&quot;, &quot;name&quot;: &quot;Coffee&quot;, &quot;value&quot;: 1, &quot;time&quot;: &quot;2026-11-29T08:10:00+01:00&quot; } ]
+}</code></pre></div>
+<div class="card" id="regeln"><h2>Rules you can rely on</h2><ul><li><b>Window:</b> For each source, the state inside <code>window</code> is complete. Replace only items in that range – older ones stay with you as history.</li><li><b>Deletions:</b> <code>changes.removed</code> lists IDs that no longer exist. With “Send changes only”, only new and changed items arrive; the list of changes always does – the delivery then carries <code>changes_only: true</code>, and you replace nothing but apply <code>changes</code> only.</li><li><b>Retries:</b> If your server doesn’t answer <code>2xx</code>, Syncout sends again later. The same data can arrive more than once – replace instead of appending (key: <code>id</code> or date).</li><li><b>Parts:</b> Large first imports come in several requests with <code>part: {index, count, id}</code> – <code>id</code> is the same for all parts of one delivery. <code>changes</code> is in the last part; replace the window only once all parts have arrived.</li><li><b>Responses:</b> <code>401/403</code> = wrong key, <code>413</code> = too large, <code>426</code> = app too old. Syncout explains this in plain words; a short text in your response is shown too.</li><li><b>IDs:</b> stable per item; recurring events have their own ID per occurrence. <code>calendar_id</code> and <code>list_id</code> stay the same when someone renames a calendar or list – the name sits next to it.</li><li><b>Several devices:</b> <code>id</code> is only valid on this iPhone. <code>external_id</code> is the same on all devices (iCloud, CalDAV, Exchange) and survives reinstalls and new phones – use it as the key when you merge items from several devices. It is missing while an item has not synced yet.</li></ul></div>
+<div class="card" id="rueckkanal"><h2>Back channel</h2><p>Your server can change reminders and events on the iPhone – but only if the person turns it on for the destination per source, only in the lists and calendars they send, and only the kinds of change they allow. Deleting is off by default.</p>
+<p><b>Flow:</b> Before every delivery, Syncout requests <code>GET &lt;endpoint&gt;/inbox</code> (or <code>inbox.url</code> from the self-description) with the same key; with signing on, over an empty body. <code>204</code> or an empty list means nothing to do. Syncout then reports every result with <code>POST &lt;inbox&gt;/ack</code>, and the following delivery already shows the new state.</p>
+<pre><code>{
+  &quot;schema&quot;: 1,
+  &quot;changes&quot;: [
+    { &quot;id&quot;: &quot;c-101&quot;, &quot;op&quot;: &quot;complete&quot;, &quot;source&quot;: &quot;reminders&quot;, &quot;item&quot;: &quot;8F2C…&quot; },
+    { &quot;id&quot;: &quot;c-102&quot;, &quot;op&quot;: &quot;create&quot;, &quot;source&quot;: &quot;reminders&quot;, &quot;list&quot;: &quot;Groceries&quot;,
+      &quot;fields&quot;: { &quot;title&quot;: &quot;Milk&quot;, &quot;due&quot;: &quot;2026-12-01&quot;, &quot;priority&quot;: &quot;high&quot; } },
+    { &quot;id&quot;: &quot;c-103&quot;, &quot;op&quot;: &quot;update&quot;, &quot;source&quot;: &quot;calendar&quot;, &quot;item&quot;: &quot;A71E…@2026-12-03T08:00:00Z&quot;,
+      &quot;fields&quot;: { &quot;start&quot;: &quot;2026-12-03T10:00:00+01:00&quot;, &quot;location&quot;: null },
+      &quot;base_modified&quot;: &quot;2026-11-28T14:02:11Z&quot; }
+  ]
+}</code></pre>
+<pre><code>{ &quot;schema&quot;: 1, &quot;results&quot;: [
+  { &quot;id&quot;: &quot;c-101&quot;, &quot;ok&quot;: true, &quot;item&quot;: &quot;8F2C…&quot; },
+  { &quot;id&quot;: &quot;c-102&quot;, &quot;ok&quot;: true, &quot;item&quot;: &quot;D90B…&quot; },
+  { &quot;id&quot;: &quot;c-103&quot;, &quot;ok&quot;: false, &quot;reason&quot;: &quot;conflict&quot; }
+] }</code></pre>
+<table><tr><th>Field</th><th>Meaning</th></tr><tr><th><code>id</code></th><td>Your ID for the change. Syncout runs each one at most once (30 days) and reports the same result if it comes again.</td></tr><tr><th><code>op</code></th><td><code>create</code>, <code>update</code>, <code>move</code>, <code>delete</code>; reminders only: <code>complete</code>, <code>uncomplete</code>.</td></tr><tr><th><code>source</code></th><td><code>reminders</code> or <code>calendar</code>.</td></tr><tr><th><code>item</code></th><td>ID from the delivery (for recurring events with the <code>@</code> occurrence) – or the <code>external_id</code>, e.g. for items you know from another device. Not for <code>create</code>.</td></tr><tr><th><code>list_id, calendar_id</code></th><td>Target for <code>create</code> (otherwise the default list or calendar) and <code>move</code> (required). Instead of the ID, a unique name works in <code>list</code> or <code>calendar</code>.</td></tr><tr><th><code>fields</code></th><td>Only what should change. <code>null</code> clears a field. Reminders: <code>title</code>, <code>notes</code>, <code>url</code>, <code>due</code> (<code>2026-12-01</code> = all day, otherwise ISO 8601), <code>priority</code> (<code>high</code>, <code>medium</code>, <code>low</code>, <code>none</code> or 0–9). Events: <code>title</code>, <code>notes</code>, <code>url</code>, <code>location</code>, <code>start</code>, <code>end</code>, <code>all_day</code>; new ones need a title, start and end. If you only move <code>start</code>, the duration is kept.</td></tr><tr><th><code>base_modified</code></th><td>Optional: the state your change is based on. If the item was changed on the iPhone later, the iPhone wins (<code>conflict</code>).</td></tr><tr><th><code>reason</code></th><td><code>not_found</code>, <code>not_allowed</code>, <code>read_only</code>, <code>conflict</code>, <code>invalid</code> – final. <code>failed</code> is temporary: send the change again later.</td></tr></table>
+<ul><li><b>Limits:</b> More than 25 deletions or 100 changes at once are not run; Syncout asks the person first – until then there is no <code>ack</code>, so keep the changes. At most 1000 changes and 2 MB per request.</li><li><b>Never:</b> events with attendees (invitations would go to others), subscribed and birthday calendars. Recurring events only the named occurrence.</li><li><b>Undo:</b> The person sees every change in the history and can undo it for 7 days; that shows up in the next delivery as an ordinary change.</li><li><b>Offering it:</b> In the self-description <code>"inbox": { "url": "/syncout/inbox", "sources": ["reminders"], "ops": ["create", "complete"] }</code> – all optional; without <code>url</code>, <code>&lt;endpoint&gt;/inbox</code> applies. The person has to turn it on.</li></ul></div>
+<div class="card" id="unterschrift"><h2>Signature</h2><p>When the person turns on “Sign deliveries”, every request carries the header <code>Syncout-Signature: t=&lt;unix seconds&gt;, v1=&lt;hex&gt;</code>. <code>v1</code> is HMAC-SHA256 with the secret from the app over <code>&lt;t&gt;.&lt;body&gt;</code> (raw body bytes). Reject requests whose <code>t</code> is more than 5 minutes off, and compare in constant time – see <code>verify</code> in the example.</p></div>
+<div class="card" id="qr"><h2>QR code</h2><p>Short: <code>syncout://add?url=https://your-server&amp;key=…</code> – Syncout reads the rest from the self-description. Without one, <code>name</code>, <code>header</code>, <code>format</code> (<code>simple</code>/<code>hae</code>) and <code>metrics</code> also work. Syncout never applies silently: only “Save” creates the destination.</p></div>
+<div class="card" id="beispiel"><h2>Example server</h2><p>Node.js without dependencies: describes itself, accepts deliveries, checks the signature and creates a reminder on the iPhone once the back channel is turned on.</p>
+<pre><code>import http from &quot;node:http&quot;;
+import crypto from &quot;node:crypto&quot;;
+
+const SECRET = process.env.SYNCOUT_SECRET; // optional
+
+// Changes for the iPhone (back channel). They stay until Syncout confirms them.
+const inbox = new Map([
+  [&quot;demo-1&quot;, { id: &quot;demo-1&quot;, op: &quot;create&quot;, source: &quot;reminders&quot;, fields: { title: &quot;Hello from my server&quot; } }],
+]);
+
+http.createServer(async (req, res) =&gt; {
+  const body = await read(req);
+  if (SECRET &amp;&amp; req.url !== &quot;/.well-known/syncout&quot; &amp;&amp; !verify(req.headers[&quot;syncout-signature&quot;], body)) {
+    res.statusCode = 401;
+    return res.end(&quot;bad signature&quot;);
+  }
+  if (req.method === &quot;GET&quot; &amp;&amp; req.url === &quot;/.well-known/syncout&quot;) {
+    return json(res, {
+      schema: 1, name: &quot;My server&quot;, endpoint: &quot;/syncout&quot;, format: &quot;simple&quot;,
+      sources: { health: { metrics: [&quot;step_count&quot;] }, calendar: { ahead_days: 90 }, reminders: {} },
+      signature: Boolean(SECRET),
+      inbox: { sources: [&quot;reminders&quot;], ops: [&quot;create&quot;, &quot;complete&quot;] },
+    });
+  }
+  if (req.method === &quot;POST&quot; &amp;&amp; req.url === &quot;/syncout&quot;) {
+    const data = JSON.parse(body);
+    console.log(data.sources, data.days?.length, data.events?.length, data.reminders?.length, data.changes);
+    return res.end(&quot;ok&quot;);
+  }
+  if (req.method === &quot;GET&quot; &amp;&amp; req.url === &quot;/syncout/inbox&quot;) {
+    if (inbox.size === 0) { res.statusCode = 204; return res.end(); }
+    return json(res, { schema: 1, changes: [...inbox.values()] });
+  }
+  if (req.method === &quot;POST&quot; &amp;&amp; req.url === &quot;/syncout/inbox/ack&quot;) {
+    for (const r of JSON.parse(body).results) {
+      console.log(&quot;ack&quot;, r.id, r.ok ? &quot;ok&quot; : r.reason, r.item ?? &quot;&quot;);
+      if (r.reason !== &quot;failed&quot;) inbox.delete(r.id); // send &quot;failed&quot; again later
+    }
+    return res.end(&quot;ok&quot;);
+  }
+  res.statusCode = 404;
+  res.end();
+}).listen(8080);
+
+function read(req) {
+  return new Promise((done) =&gt; {
+    const chunks = [];
+    req.on(&quot;data&quot;, (c) =&gt; chunks.push(c));
+    req.on(&quot;end&quot;, () =&gt; done(Buffer.concat(chunks)));
+  });
+}
+
+function json(res, value) {
+  res.setHeader(&quot;Content-Type&quot;, &quot;application/json&quot;);
+  res.end(JSON.stringify(value));
+}
+
+function verify(header = &quot;&quot;, body) {
+  const m = /t=(\d+),\s*v1=([0-9a-f]{64})/.exec(header);
+  if (!m || Math.abs(Date.now() / 1000 - Number(m[1])) &gt; 300) return false;
+  const want = crypto.createHmac(&quot;sha256&quot;, SECRET).update(`${m[1]}.`).update(body).digest(&quot;hex&quot;);
+  return crypto.timingSafeEqual(Buffer.from(want), Buffer.from(m[2]));
+}</code></pre></div>
+</main>
+<footer>Syncout · <a href="support.html">Help</a> · <a href="privacy.html">Privacy</a> · <a href="mailto:chasinkev@proton.me">chasinkev@proton.me</a></footer>
+</div>
+</body>
+</html>
